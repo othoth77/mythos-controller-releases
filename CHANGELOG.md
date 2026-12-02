@@ -4,6 +4,37 @@ All notable changes to Mythos Controller. Versions follow `MAJOR.MINOR.PATCH`; e
 git tag `vX.Y.Z` on `main`, and older releases stay available so you can go back
 (see `docs/RELEASE.md`).
 
+## 2.0.1 - 2026-12-02
+
+- Same features as 2.0.0. Release signing no longer needs a USB key: the key stays protected on the release PC, and every update is still checked (signature and SHA-256) before it is installed.
+- From 1.x or 2.0.0: run the 2.0.1 installer once; later updates are offered in the application.
+
+## 2.0.0 - 2026-12-01
+
+The single V2 release, for Windows and Linux (it also contains the 1.9.0 work, never released on its own).
+
+### A simpler interface, in three languages
+- Language: Français, العربية or English (Settings → Advanced → Language); « Automatic » follows Windows. Arabic is laid out from the right.
+- Header « M Controller » and a new Mythos icon. Features have plain names: Sequences, Mouse, Targets, Interruption, Action library.
+- One « Tools » menu for the five tools; each opens in the whole window with « ← Back ».
+- Settings in 5 sections (Device, Profiles, Behaviour, System, Advanced) with a search box.
+- Action library in 4 tabs: Discover, Installed, My proposals, History.
+- Key editor: common actions first, the others under « More actions… ».
+- Dialogs inside the window (theme and language respected); everything also works with the keyboard (Tab, Enter, Esc).
+
+### Several macro keyboards
+- Settings → Device → « Other macro keyboards »: one or more additional macro keyboards, each with its own profiles, pages and keys. The normal keyboard is never touched.
+- Linux: other USB keyboards can become macro keyboards too (permission `permissions.sh <keyboard> --extra`).
+
+### Connected devices
+- One page (Settings → System → Connected devices) for this PC's BRIDGE service, its Search Node (MYTHOS Search) and the remote devices (pairing, approval, harmless tasks).
+
+### Updates and security
+- Custom code and commands run only after « Activate », with a key unique to your PC; imported keys arrive deactivated.
+- Safer updates: an interrupted update is repaired at the next start; stricter checks before any installation.
+
+Your profiles, pages, keys, sequences, recordings and settings are kept. A copy of the configuration is kept before every migration; with one macro keyboard the file stays readable by version 1.8 (going back is possible).
+
 ## 1.8.0 - 2026-11-22
 
 ### MYTHOS PROFILE SWITCHER: image buttons (`docs/PROFILE_SWITCHER.md`)

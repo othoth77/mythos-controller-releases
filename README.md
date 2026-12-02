@@ -15,6 +15,9 @@ Since 1.7.0: **updates from the application** (Settings → Mises à jour): a da
 exists, and a verified install (signature and SHA-256) that keeps your current version to come back to.
 Since 1.8.0: **image buttons** on the Profile Switcher toolbar: Profile 1, 2, 3 show a picture, the active one is ringed in
 white, and **button 0** is the Standard profile (Keyboard 2 as a normal keyboard, like OFF).
+Latest: **2.0.1** (same features as 2.0.0, simpler release signing). Since 2.0.0 (V2): a simpler interface in **French, Arabic (right to left) and English**, one « Outils » menu, Settings in
+5 sections with a search box, **several macro keyboards** (each with its own profiles), one « Appareils connectés » page
+(BRIDGE, Search Node, remote devices), code and commands run only after « Activer ». Same release for Linux.
 1.4.1 (bug fixes): image targets refuse an image shown twice on screen and find a single image wherever it is;
 Profile Switcher icons recover by themselves if their window stops.
 
