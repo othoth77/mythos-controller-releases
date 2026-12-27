@@ -26,13 +26,14 @@ The source code is developed in a private repository.
 
 ## Download
 
-**[Latest release](https://github.com/othoth77/mythos-controller-releases/releases/latest)** - every release has:
+**[Latest release](https://github.com/othoth77/mythos-controller-releases/releases/latest)** - its downloads include:
 
 | File | What it is |
 |---|---|
 | `MythosController-<version>-win64-setup.exe` | **Installer** (recommended). Per-user, no administrator rights needed. |
 | `MythosController-<version>-win64.zip` | Portable build: unzip and run `MythosController.exe`. |
-| `SHA256SUMS.txt` | Checksums of the two files above. |
+| `mythos-controller-linux-<version>.tar.gz` | Linux edition (releases 2.0.0 and later), with its checksum in `...tar.gz.sha256`. |
+| `SHA256SUMS-all.txt` | Checksums of the three files above (2.0.1). In 2.0.0 and earlier the file is `SHA256SUMS.txt` and covers the two Windows files. |
 
 No GitHub account or permission is needed to download.
 
@@ -40,7 +41,7 @@ No GitHub account or permission is needed to download.
 
 1. Download the installer from the latest release.
 2. *(Recommended)* Check it: in PowerShell, `Get-FileHash .\MythosController-<version>-win64-setup.exe` must print the same
-   SHA-256 as the matching line of `SHA256SUMS.txt`.
+   SHA-256 as the matching line of `SHA256SUMS-all.txt` (`SHA256SUMS.txt` in 2.0.0 and earlier).
 3. Run the installer. Windows SmartScreen may say the publisher is unknown, because the files are **not
    code-signed**: choose **More info -> Run anyway** only if the checksum matched.
 4. Start **Mythos Controller** from the Start menu. In **Devices**, click **Use as Keyboard 2** on your second keyboard,
@@ -50,7 +51,26 @@ No GitHub account or permission is needed to download.
 Your settings, backups and logs live in `%APPDATA%\MythosKeyboardController` and are **never** touched by an
 install, update or uninstall (delete that folder yourself if you want them gone).
 
-## Requirements
+## Install on Linux
+
+Built for Ubuntu with XFCE (X11). Needs Python 3.11 or newer and Chrome or Chromium (the interface opens in its window).
+
+1. Download `mythos-controller-linux-<version>.tar.gz` and its `.sha256` file from the latest release.
+2. In the download folder:
+
+   ```bash
+   sha256sum -c mythos-controller-linux-<version>.tar.gz.sha256
+   tar -xzf mythos-controller-linux-<version>.tar.gz
+   bash mythos-controller-linux-<version>/packaging/install.sh
+   ```
+
+It installs for your user only, without `sudo`. A USB Keyboard 2 plugged into the Linux machine also needs read
+permission: see the `README.md` inside the archive (that one step uses `sudo`).
+
+**Update**: install the newer archive the same way. The `gh` download commands in the archive's `README.md`, and its
+`update.sh`, need access that public users do not have.
+
+## Requirements (Windows)
 
 - Windows 10 or 11, 64-bit.
 - Microsoft Edge **WebView2 Runtime** (included with Windows 11 and with Microsoft Edge on Windows 10).
@@ -69,8 +89,9 @@ install, update or uninstall (delete that folder yourself if you want them gone)
 - Going back to 1.0.0 is not supported if you use Custom Code keys (back up `%APPDATA%\MythosKeyboardController` first).
 - Since 1.3.0 the configuration is version 5: an older version cannot read it and starts with defaults. Before going back,
   restore `config.pre-v5.json` (kept by 1.3.0 in `%APPDATA%\MythosKeyboardController`) as `config.json`.
-- **Updates**: run the newer installer (it installs over the old version). The in-app « Mises à jour » screen cannot
-  install anything yet (no signed release manifest is published).
+- **Updates** (Windows): since 1.7.0, Settings → « Mises à jour » can check, verify (signed manifest and SHA-256) and
+  install a newer release. From 1.x or 2.0.0, run the 2.0.1 installer once; later updates are then offered in the
+  application.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 for the open-source components (the full license texts are installed in the `licenses` folder next to the program).
