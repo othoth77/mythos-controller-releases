@@ -67,8 +67,10 @@ Built for Ubuntu with XFCE (X11). Needs Python 3.11 or newer and Chrome or Chrom
 It installs for your user only, without `sudo`. A USB Keyboard 2 plugged into the Linux machine also needs read
 permission: see the `README.md` inside the archive (that one step uses `sudo`).
 
-**Update**: install the newer archive the same way. The `gh` download commands in the archive's `README.md`, and its
-`update.sh`, need access that public users do not have.
+**Update**: the archive's own `update.sh` does not work for public users, nor do the `gh` download commands in its
+`README.md`. The update check inside the Linux application does not work for them either, so watch the releases page.
+To update by hand: download the newer `.tar.gz` and `.sha256`, run the three commands above, then close and reopen
+Mythos Controller.
 
 ## Requirements (Windows)
 
