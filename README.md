@@ -69,8 +69,12 @@ permission: see the `README.md` inside the archive (that one step uses `sudo`).
 
 **Update**: the archive's own `update.sh` does not work for public users, nor do the `gh` download commands in its
 `README.md`. The update check inside the Linux application does not work for them either, so watch the releases page.
-To update by hand: download the newer `.tar.gz` and `.sha256`, run the three commands above, then close and reopen
-Mythos Controller.
+To update by hand: download the newer `.tar.gz` and `.sha256` and run the three commands above. Closing the window does
+not stop Mythos Controller, so end it with this command, then open it again from the menu:
+
+```bash
+pkill -u "$(id -u)" -f 'mythos-controller/[^ ]*/mkc_linux/__main__.py'
+```
 
 ## Requirements (Windows)
 
